@@ -1,0 +1,43 @@
+image: python:3.11
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .cache/pip
+
+stages:
+  - test
+
+before_script:
+  - python -m pip install --upgrade pip
+  - pip install -r requirements.txt
+
+smoke-test-notebooks:
+  stage: test
+  script:
+    - mkdir -p /tmp/notebook-outputs
+    - |
+      set -e
+      # Skip 04_save_and_load.ipynb and 05_hyperparam_tuning.ipynb:
+      # they load checkpoint files before the cells that create them, so
+      # they do not execute cleanly from a fresh clone. Re-enable them
+      # once the notebooks are made self-contained.
+      for nb in 01_basic_classification.ipynb 02_basic_regression.ipynb 03_overfit_underfit.ipynb; do
+        echo "Smoke-testing $nb"
+        # 03_overfit_underfit.ipynb downloads the HIGGS dataset and may
+        # need more time; use a generous timeout for all notebooks.
+        jupyter nbconvert \
+          --to notebook \
+          --execute \
+          --output /tmp/notebook-outputs/"$nb" \
+          --ExecutePreprocessor.kernel_name=python3 \
+          --ExecutePreprocessor.timeout=600 \
+          "$nb"
+      done
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'

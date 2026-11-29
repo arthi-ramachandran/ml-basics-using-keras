@@ -1,5 +1,7 @@
 # ML Basics using Keras
 
+![CI](https://github.com/arthi-ramachandran/ml-basics-using-keras/actions/workflows/ci.yml/badge.svg)
+
 This repository is a beginner-friendly introduction to Machine Learning using TensorFlow and Keras. It explains the core concepts behind neural networks in simple language and provides hands-on examples that you can run and experiment with.
 
 Whether you're new to AI or looking to understand how neural networks work, this tutorial walks through the building blocks step by step.
@@ -246,10 +248,46 @@ A machine learning model does the same thing—it looks at the input and decides
 |------|----------|---------|-------|
 | `01_basic_classification.ipynb` | [Basic classification](https://www.tensorflow.org/tutorials/keras/classification) | Fashion MNIST | Dense network, ~88% test accuracy |
 | `02_basic_regression.ipynb` | [Basic regression](https://www.tensorflow.org/tutorials/keras/regression) | Auto MPG | Predict fuel efficiency; DNN reaches ~1.7 MPG MAE |
+| `03_overfit_underfit.ipynb` | [Overfit and underfit](https://www.tensorflow.org/tutorials/keras/overfit_and_underfit) | HIGGS | Compare small, medium, and large models |
+| `04_save_and_load.ipynb` | [Save and load models](https://www.tensorflow.org/tutorials/keras/save_and_load) | MNIST | Checkpoints, `.keras`, SavedModel, HDF5 |
+| `05_hyperparam_tuning.ipynb` | [Tune hyperparameters](https://www.tensorflow.org/tutorials/keras/keras_tuner) | MNIST | Hyperparameter search with Keras Tuner |
+
+## Quick start
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/arthi-ramachandran/ml-basics-using-keras.git
+   cd ml-basics-using-keras
+   ```
+
+2. Create a virtual environment and install the dependencies:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+3. Run a notebook end-to-end:
+
+   ```bash
+   jupyter nbconvert --to notebook --execute \
+     --ExecutePreprocessor.kernel_name=python3 \
+     --ExecutePreprocessor.timeout=600 \
+     01_basic_classification.ipynb
+   ```
+
+   Or use the helper script:
+
+   ```bash
+   SHARED_VENV=.venv ./run.sh 01_basic_classification.ipynb
+   ```
 
 ## Running the notebooks
 
-To save disk space, this repo shares a single virtualenv/kernel with the
+To save disk space, this repo can share a single virtualenv/kernel with the
 sibling [`tensorflow-tutorials`](https://github.com/arthi-ramachandran/tensorflow-tutorials)
 repo. The kernel is named **Python (tf-tutorials)** and its venv lives at
 `../tensorflow-tutorials/.venv`.
@@ -282,13 +320,13 @@ need to select the right kernel.
 
 ### Setting it up from scratch (e.g. after a fresh clone)
 
-If you don't have the shared venv/kernel, create one:
+If you don't have the shared venv/kernel, create one and install all dependencies from `requirements.txt`:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install tensorflow matplotlib ipykernel   # add jupyterlab for interactive use
+pip install -r requirements.txt
 python -m ipykernel install --user --name tf-tutorials --display-name "Python (tf-tutorials)"
 # then run with: SHARED_VENV=.venv ./run.sh 01_basic_classification.ipynb
 ```
@@ -299,6 +337,17 @@ The python.org framework Python ships without root certificates, so dataset
 downloads (e.g. Fashion MNIST) fail with `CERTIFICATE_VERIFY_FAILED`. Each
 notebook includes a cell near the top that points `SSL_CERT_FILE` at certifi's
 bundle to fix this.
+
+## Contributing
+
+We welcome improvements that keep these tutorials beginner-friendly.
+
+- Clear notebook outputs before committing (`jupyter nbconvert --clear-output --inplace *.ipynb`).
+- Make sure `run.sh <notebook>` executes without errors.
+- Preserve the Apache 2.0 license headers in the first cells.
+- Update [NOTICE.md](NOTICE.md) if you add a new notebook or adapt content from another source.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
 
 ## License & attribution
 
