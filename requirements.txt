@@ -1,0 +1,19 @@
+# ML Basics using Keras — runtime and notebook dependencies
+# Install with: pip install -r requirements.txt
+
+tensorflow>=2.18
+matplotlib
+numpy
+pandas
+seaborn
+certifi
+pyyaml
+h5py
+
+# Jupyter tooling
+jupyter
+nbconvert
+ipykernel
+
+# Required by 03_overfit_underfit.ipynb
+tensorflow-docs @ git+https://github.com/tensorflow/docs

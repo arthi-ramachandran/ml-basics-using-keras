@@ -1,0 +1,37 @@
+image: python:3.11
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .cache/pip
+
+stages:
+  - test
+
+before_script:
+  - python -m pip install --upgrade pip
+  - pip install -r requirements.txt
+
+smoke-test-notebooks:
+  stage: test
+  script:
+    - mkdir -p /tmp/notebook-outputs
+    - |
+      set -e
+      for nb in *.ipynb; do
+        echo "Smoke-testing $nb"
+        jupyter nbconvert \
+          --to notebook \
+          --execute \
+          --output /tmp/notebook-outputs/"$nb" \
+          --ExecutePreprocessor.kernel_name=python3 \
+          --ExecutePreprocessor.timeout=300 \
+          "$nb"
+      done
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'

@@ -4,10 +4,16 @@ This repository adapts material from the official TensorFlow documentation:
 
 - **Source:** [tensorflow/docs](https://github.com/tensorflow/docs) —
   `site/en/tutorials/keras/classification.ipynb`,
-  `site/en/tutorials/keras/regression.ipynb`
+  `site/en/tutorials/keras/regression.ipynb`,
+  `site/en/tutorials/keras/overfit_and_underfit.ipynb`,
+  `site/en/tutorials/keras/save_and_load.ipynb`,
+  `site/en/tutorials/keras/keras_tuner.ipynb`
 - **Original notebooks:**
   [Basic classification: Classify images of clothing](https://www.tensorflow.org/tutorials/keras/classification),
-  [Basic regression: Predict fuel efficiency](https://www.tensorflow.org/tutorials/keras/regression)
+  [Basic regression: Predict fuel efficiency](https://www.tensorflow.org/tutorials/keras/regression),
+  [Overfit and underfit](https://www.tensorflow.org/tutorials/keras/overfit_and_underfit),
+  [Save and load models](https://www.tensorflow.org/tutorials/keras/save_and_load),
+  [Tune hyperparameters with the Keras Tuner](https://www.tensorflow.org/tutorials/keras/keras_tuner)
 
 The TensorFlow documentation is licensed under:
 - Code: **Apache License 2.0** (see [LICENSE](LICENSE))

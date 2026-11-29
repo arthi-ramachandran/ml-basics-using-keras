@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.ipynb'
+      - '**.py'
+      - 'requirements.txt'
+      - 'run.sh'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.ipynb'
+      - '**.py'
+      - 'requirements.txt'
+      - 'run.sh'
+      - '.github/workflows/ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test-notebooks:
+    name: Smoke-test notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Smoke-test notebooks
+        run: |
+          set -e
+          mkdir -p /tmp/notebook-outputs
+          for nb in *.ipynb; do
+            echo "::group::Smoke-testing $nb"
+            jupyter nbconvert \
+              --to notebook \
+              --execute \
+              --output /tmp/notebook-outputs/"$nb" \
+              --ExecutePreprocessor.kernel_name=python3 \
+              --ExecutePreprocessor.timeout=300 \
+              "$nb"
+            echo "::endgroup::"
+          done
