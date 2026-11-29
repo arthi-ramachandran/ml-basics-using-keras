@@ -24,12 +24,14 @@ smoke-test-notebooks:
       set -e
       for nb in *.ipynb; do
         echo "Smoke-testing $nb"
+        # 03_overfit_underfit.ipynb downloads the HIGGS dataset and may
+        # need more time; use a generous timeout for all notebooks.
         jupyter nbconvert \
           --to notebook \
           --execute \
           --output /tmp/notebook-outputs/"$nb" \
           --ExecutePreprocessor.kernel_name=python3 \
-          --ExecutePreprocessor.timeout=300 \
+          --ExecutePreprocessor.timeout=600 \
           "$nb"
       done
   rules:

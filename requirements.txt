@@ -17,3 +17,4 @@ ipykernel
 
 # Required by 03_overfit_underfit.ipynb
 tensorflow-docs @ git+https://github.com/tensorflow/docs
+tensorboard
